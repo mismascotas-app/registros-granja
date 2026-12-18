@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Qué vas a apuntar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#ffffff;text-decoration:none}a:hover{color:#ffd21f}
+button,input{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 844px; box-sizing: border-box; background: #f4f1e8; font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; color: #1f2a24; display: flex; flex-direction: column">
+<div style="background: #1f2a24; color: #ffffff; padding: 24px 20px 20px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 15px">Hoy, 18 de diciembre</div>
+<h1 style="margin: 0; font-size: 32px; line-height: 1.1; font-weight: 700">¿Qué vas a apuntar?</h1>
+<a href="Granja.dc.html" style="align-self: flex-start; min-height: 40px; padding: 0 14px; border-radius: 20px; border: 2px solid rgba(255,255,255,0.7); background: rgba(255,255,255,0.14); color: #ffffff; font-size: 16px; font-weight: 700; display: flex; align-items: center">{{ perfil }} · cambiar</a>
+</div>
+<div style="padding: 18px 16px 24px; display: flex; flex-direction: column; gap: 12px">
+<a href="Bajas.dc.html" style="display: flex; align-items: center; gap: 14px; background: #ffffff; border: 2px solid #d8d2bf; border-radius: 16px; padding: 14px 16px; min-height: 76px; box-sizing: border-box; color: #1f2a24">
+<span style="width: 48px; height: 48px; border-radius: 12px; background: #a63a1f; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16" transform="rotate(45 12 12)"/></svg></span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 20px; font-weight: 700">Bajas</span><span style="font-size: 15px; color: #3f4a44">{{ subBajas }}</span></span>
+</a>
+<a href="Movimientos.dc.html" style="display: flex; align-items: center; gap: 14px; background: #ffffff; border: 2px solid #d8d2bf; border-radius: 16px; padding: 14px 16px; min-height: 76px; box-sizing: border-box; color: #1f2a24">
+<span style="width: 48px; height: 48px; border-radius: 12px; background: #5b3a86; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg></span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 20px; font-weight: 700">Entradas y salidas</span><span style="font-size: 15px; color: #3f4a44">{{ subMov }}</span></span>
+</a>
+<a href="Limpieza.dc.html" style="display: flex; align-items: center; gap: 14px; background: #ffffff; border: 2px solid #d8d2bf; border-radius: 16px; padding: 14px 16px; min-height: 76px; box-sizing: border-box; color: #1f2a24">
+<span style="width: 48px; height: 48px; border-radius: 12px; background: #1d5f86; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg></span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 20px; font-weight: 700">Limpieza y plagas</span><span style="font-size: 15px; color: #3f4a44">{{ subLim }}</span></span>
+</a>
+<a href="Ambiente.dc.html" style="display: flex; align-items: center; gap: 14px; background: #ffffff; border: 2px solid #d8d2bf; border-radius: 16px; padding: 14px 16px; min-height: 76px; box-sizing: border-box; color: #1f2a24">
+<span style="width: 48px; height: 48px; border-radius: 12px; background: #0f6e6e; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/></svg></span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 20px; font-weight: 700">Ambiente</span><span style="font-size: 15px; color: #3f4a44">{{ subAmb }}</span></span>
+</a>
+<a href="Mantenimiento.dc.html" style="display: flex; align-items: center; gap: 14px; background: #ffffff; border: 2px solid #d8d2bf; border-radius: 16px; padding: 14px 16px; min-height: 76px; box-sizing: border-box; color: #1f2a24">
+<span style="width: 48px; height: 48px; border-radius: 12px; background: #176b3a; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9a4 4 0 0 0-2-2z"/></svg></span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 20px; font-weight: 700">Mantenimiento</span><span style="font-size: 15px; color: #3f4a44">{{ subMan }}</span></span>
+</a>
+<a href="Incidencias.dc.html" style="display: flex; align-items: center; gap: 14px; background: #ffffff; border: 2px solid #d8d2bf; border-radius: 16px; padding: 14px 16px; min-height: 76px; box-sizing: border-box; color: #1f2a24">
+<span style="width: 48px; height: 48px; border-radius: 12px; background: #8a5a00; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg></span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 20px; font-weight: 700">Incidencias</span><span style="font-size: 15px; color: #3f4a44">{{ subInc }}</span></span>
+</a>
+<a href="Exportar.dc.html" style="margin-top: 6px; min-height: 56px; border-radius: 14px; border: 2px solid #1f2a24; background: transparent; color: #1f2a24; font-size: 18px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 10px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f2a24" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Exportar registros</a>
+<div style="margin-top: 6px; background: #fff4cc; border-radius: 14px; padding: 14px 16px; font-size: 16px; line-height: 1.4">La fecha y quién lo apunta se ponen solos. Casi todo es tocar botones; solo se escribe si eliges «Otro».</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.ac = '#176b3a'; this.state = this.initProf(); }
+tiposDe() { return { Porcino: ['Madres', 'Destete', 'Cebo'], Bovino: ['Leche', 'Carne'], Ovino: ['Leche', 'Carne'] }; }
+loadProf() { const T = this.tiposDe(); try { const v = JSON.parse(window.localStorage.getItem('granja-perfil') || 'null'); if (v && T[v.esp] && T[v.esp].indexOf(v.tipo) >= 0) return v; } catch (e) {} return { esp: 'Porcino', tipo: 'Cebo' }; }
+initProf() { const pr = this.loadProf(); try { window.addEventListener('storage', (e) => { if (e.key === 'granja-perfil') { const v = this.loadProf(); this.setState(Object.assign({ esp: v.esp, tipo: v.tipo }, this.blank(v.esp, v.tipo))); } }); } catch (e) {} return Object.assign({ esp: pr.esp, tipo: pr.tipo, perfilAbierto: false }, this.blank(pr.esp, pr.tipo)); }
+setProf(esp, tipo) { try { window.localStorage.setItem('granja-perfil', JSON.stringify({ esp, tipo })); } catch (e) {} this.setState(Object.assign({ esp, tipo }, this.blank(esp, tipo))); }
+chip(sel) { return 'min-height: 48px; padding: 0 16px; border-radius: 24px; font-size: 17px; font-weight: 700; border: 2px solid ' + (sel ? this.ac + '; background: ' + this.ac + '; color: #ffffff' : '#cfc8b2; background: #ffffff; color: #1f2a24'); }
+one(xs, key, extra) { return xs.map((x) => ({ label: x, style: this.chip(this.state[key] === x), pick: () => this.setState(Object.assign({ [key]: x }, extra || {})) })); }
+multi(xs, key) { const cur = this.state[key]; return xs.map((x) => ({ label: x, style: this.chip(cur.indexOf(x) >= 0), pick: () => this.setState({ [key]: cur.indexOf(x) >= 0 ? cur.filter((y) => y !== x) : cur.concat(x) }) })); }
+txt(key) { return { value: this.state[key], onChange: (e) => this.setState({ [key]: e.target.value }) }; }
+otro(v) { return v === 'Otro' || v === 'Otra' || v === 'Otro sitio' || v === 'Otra cosa'; }
+filled(v, t) { return !!v && (!this.otro(v) || (t || '').trim() !== ''); }
+val(v, t) { return (this.otro(v) ? t : v) || ''; }
+lugaresDe(k) { return { 'Porcino|Madres': ['Cubrición', 'Gestación', 'Maternidad', 'Enfermería'], 'Porcino|Destete': ['Sala 1', 'Sala 2', 'Sala 3', 'Enfermería'], 'Porcino|Cebo': ['Nave 1', 'Nave 2', 'Nave 3', 'Nave 4', 'Enfermería'], 'Bovino|Leche': ['Vacas en ordeño', 'Secas', 'Recría', 'Terneras', 'Enfermería'], 'Bovino|Carne': ['Patio 1', 'Patio 2', 'Patio 3', 'Enfermería'], 'Ovino|Leche': ['Ordeño', 'Paridera', 'Corderos', 'Enfermería'], 'Ovino|Carne': ['Aprisco', 'Paridera', 'Cebadero de corderos', 'Enfermería'] }[k]; }
+perfilVals() { const s = this.state, T = this.tiposDe(); return { perfil: s.esp + ' · ' + s.tipo, perfilAbierto: s.perfilAbierto, togglePerfil: () => this.setState({ perfilAbierto: !s.perfilAbierto }), especies: Object.keys(T).map((e) => ({ label: e, style: this.chip(s.esp === e), pick: () => this.setProf(e, T[e].indexOf(s.tipo) >= 0 ? s.tipo : T[e][0]) })), tipoPregunta: s.esp === 'Porcino' ? '¿Qué fase?' : '¿Carne o leche?', tiposPerfil: T[s.esp].map((t) => ({ label: t, style: this.chip(s.tipo === t), pick: () => this.setProf(s.esp, t) })) }; }
+btn(ok) { return 'min-height: 60px; border-radius: 16px; border: none; font-size: 20px; font-weight: 700; ' + (ok ? 'background: ' + this.ac + '; color: #ffffff' : 'background: #d8d2bf; color: #4a4a4a'); }
+blank() { return {}; }
+renderVals() {
+const s = this.state, por = s.esp === 'Porcino', leche = s.tipo === 'Leche';
+return {
+perfil: s.esp + ' · ' + s.tipo,
+subBajas: 'Muertos y sacrificados',
+subMov: por ? 'Animales que llegan o se van · con foto de la guía' : 'Nacimientos, compras y ventas',
+subLim: leche ? 'Sala de ordeño, naves, insectos y ratas' : 'Lavar, desinfectar, insectos y ratas',
+subAmb: por ? 'Temperatura, ventilación, calefacción y gases' : 'Temperatura, calor y ventilación',
+subMan: leche ? 'Ordeño, tanque y demás equipos' : 'Revisiones y arreglos de equipos',
+subInc: 'Algo ha fallado o ha pasado algo raro'
+};
+}
+}
+</script>
+</body>
+</html>

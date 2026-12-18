@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Entradas y salidas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#ffffff;text-decoration:none}a:hover{color:#ffd21f}
+button,input{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 844px; box-sizing: border-box; background: #f4f1e8; font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; color: #1f2a24; display: flex; flex-direction: column">
+<div style="background: #5b3a86; color: #ffffff; padding: 16px 20px 18px; display: flex; flex-direction: column; gap: 8px">
+<a href="Main.dc.html" style="font-size: 16px; font-weight: 700; min-height: 32px; display: flex; align-items: center">← Inicio</a>
+<h1 style="margin: 0; font-size: 30px; line-height: 1.1; font-weight: 700">Entradas y salidas</h1>
+<button onClick="{{ togglePerfil }}" style="align-self: flex-start; min-height: 40px; padding: 0 14px; border-radius: 20px; border: 2px solid rgba(255,255,255,0.7); background: rgba(255,255,255,0.14); color: #ffffff; font-size: 16px; font-weight: 700">{{ perfil }} · cambiar</button>
+</div>
+<sc-if value="{{ perfilAbierto }}" hint-placeholder-val="{{ false }}">
+<div style="background: #ffffff; border-bottom: 2px solid #d8d2bf; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 17px; font-weight: 700">¿Qué animales tiene la granja?</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ especies }}" as="c" hint-placeholder-count="3"><button onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button></sc-for>
+</div>
+<div style="font-size: 17px; font-weight: 700">{{ tipoPregunta }}</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ tiposPerfil }}" as="c" hint-placeholder-count="3"><button onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button></sc-for>
+</div>
+<button onClick="{{ togglePerfil }}" style="min-height: 48px; border-radius: 12px; border: none; background: #5b3a86; color: #ffffff; font-size: 17px; font-weight: 700">Listo</button>
+</div>
+</sc-if>
+<sc-if value="{{ saved }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 24px 16px; display: flex; flex-direction: column; gap: 16px">
+<div style="background: #efe7f6; border: 2px solid #5b3a86; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 22px; font-weight: 700">✓ Apuntado</div>
+<div style="font-size: 17px; line-height: 1.4">{{ summary }}</div>
+<div style="font-size: 15px; color: #3f4a44; line-height: 1.4">{{ aviso }}</div>
+</div>
+<button onClick="{{ again }}" style="min-height: 56px; border-radius: 14px; border: 2px solid #5b3a86; background: #ffffff; color: #5b3a86; font-size: 18px; font-weight: 700">Apuntar otro</button>
+</div>
+</sc-if>
+<sc-if value="{{ editing }}" hint-placeholder-val="{{ true }}">
+<div style="padding: 16px 16px 24px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: #e4dfcf; border-radius: 14px; padding: 4px; gap: 4px">
+<sc-for list="{{ movs }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button></sc-for>
+</div>
+<sc-if value="{{ pideGuia }}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{ sinFoto }}" hint-placeholder-val="{{ true }}">
+<button onClick="{{ leerGuia }}" style="min-height: 64px; border-radius: 16px; border: 2px solid #5b3a86; background: #efe7f6; color: #3d2560; font-size: 18px; font-weight: 700; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 8px"><span>📷 Foto de la guía</span><span style="font-size: 14px; font-weight: 400">y se rellena sola</span></button>
+</sc-if>
+<sc-if value="{{ leida }}" hint-placeholder-val="{{ false }}">
+<div style="background: #e6f2ea; border-radius: 12px; padding: 12px 14px; font-size: 16px; line-height: 1.4">✓ {{ fotosTxt }}. Comprueba los datos y guarda.</div>
+<button onClick="{{ leerGuia }}" style="min-height: 52px; border-radius: 14px; border: 2px dashed #5b3a86; background: transparent; color: #3d2560; font-size: 16px; font-weight: 700">📷 Añadir otra página o la parte de atrás</button>
+</sc-if>
+<sc-if value="{{ leyendo }}" hint-placeholder-val="{{ false }}">
+<div style="background: #fff4cc; border-radius: 12px; padding: 12px 14px; font-size: 16px; line-height: 1.4">⏳ Leyendo la guía… puede tardar unos segundos.</div>
+</sc-if>
+<sc-if value="{{ hayLeido }}" hint-placeholder-val="{{ false }}">
+<div style="background: #ffffff; border: 2px solid #cfc8b2; border-radius: 12px; padding: 12px 14px; font-size: 15px; line-height: 1.4">{{ leidoTxt }}</div>
+</sc-if>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 16px">Nº de guía<input value="{{ guiaNumTxt.value }}" onChange="{{ guiaNumTxt.onChange }}" placeholder="Se rellena con la foto" style="min-height: 52px; border-radius: 12px; border: 2px solid #5b3a86; padding: 0 14px; font-size: 17px; cursor: text"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 16px">{{ regaLabel }}<input value="{{ regaTxt.value }}" onChange="{{ regaTxt.onChange }}" placeholder="ES…" style="min-height: 52px; border-radius: 12px; border: 2px solid #5b3a86; padding: 0 14px; font-size: 17px; cursor: text"></label>
+</sc-if>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 18px; font-weight: 700">{{ sitioPregunta }}</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ sitios }}" as="c" hint-placeholder-count="4"><button onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button></sc-for>
+</div>
+<sc-if value="{{ sitioOtro }}" hint-placeholder-val="{{ false }}">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 16px">¿Cuál?<input value="{{ sitioTxt.value }}" onChange="{{ sitioTxt.onChange }}" placeholder="Escríbelo" style="min-height: 52px; border-radius: 12px; border: 2px solid #5b3a86; padding: 0 14px; font-size: 17px; cursor: text"></label>
+</sc-if>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 18px; font-weight: 700">¿Qué animales?</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ cats }}" as="c" hint-placeholder-count="5"><button onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button></sc-for>
+</div>
+<sc-if value="{{ catOtro }}" hint-placeholder-val="{{ false }}">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 16px">¿Cuáles?<input value="{{ catTxt.value }}" onChange="{{ catTxt.onChange }}" placeholder="Escríbelo" style="min-height: 52px; border-radius: 12px; border: 2px solid #5b3a86; padding: 0 14px; font-size: 17px; cursor: text"></label>
+</sc-if>
+</div>
+<sc-if value="{{ pideCrotales }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 16px"><span style="font-size: 18px; font-weight: 700">Números de crotal</span><input value="{{ crotalTxt.value }}" onChange="{{ crotalTxt.onChange }}" placeholder="Uno o varios, separados por comas" style="min-height: 52px; border-radius: 12px; border: 2px solid #5b3a86; padding: 0 14px; font-size: 17px; cursor: text"></label>
+<div style="font-size: 15px; color: #3f4a44">O haz una foto a los crotales y la app los lee.</div>
+</div>
+</sc-if>
+<sc-if value="{{ pideMadre }}" hint-placeholder-val="{{ false }}">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 16px"><span style="font-size: 18px; font-weight: 700">Crotal de la madre</span><input value="{{ madreTxt.value }}" onChange="{{ madreTxt.onChange }}" placeholder="ES…" style="min-height: 52px; border-radius: 12px; border: 2px solid #5b3a86; padding: 0 14px; font-size: 17px; cursor: text"></label>
+</sc-if>
+<sc-if value="{{ cuenta }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 18px; font-weight: 700">¿Cuántos?</div>
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+<button onClick="{{ menos10 }}" style="min-width: 56px; height: 56px; border-radius: 14px; border: 2px solid #cfc8b2; background: #ffffff; color: #1f2a24; font-size: 18px; font-weight: 700">−10</button>
+<button onClick="{{ menos }}" aria-label="Uno menos" style="width: 56px; height: 56px; border-radius: 14px; border: 2px solid #cfc8b2; background: #ffffff; color: #1f2a24; font-size: 28px; font-weight: 700">−</button>
+<div style="min-width: 64px; text-align: center; font-size: 32px; font-weight: 700">{{ n }}</div>
+<button onClick="{{ mas }}" aria-label="Uno más" style="width: 56px; height: 56px; border-radius: 14px; border: 2px solid #cfc8b2; background: #ffffff; color: #1f2a24; font-size: 28px; font-weight: 700">+</button>
+<button onClick="{{ mas10 }}" style="min-width: 56px; height: 56px; border-radius: 14px; border: 2px solid #cfc8b2; background: #ffffff; color: #1f2a24; font-size: 18px; font-weight: 700">+10</button>
+</div>
+</div>
+</sc-if>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 18px; font-weight: 700">{{ lugarPregunta }}</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ lugares }}" as="c" hint-placeholder-count="5"><button onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button></sc-for>
+</div>
+</div>
+<button onClick="{{ guardar }}" style="{{ guardarStyle }}">Guardar</button>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.ac = '#5b3a86'; this.state = this.initProf(); }
+tiposDe() { return { Porcino: ['Madres', 'Destete', 'Cebo'], Bovino: ['Leche', 'Carne'], Ovino: ['Leche', 'Carne'] }; }
+loadProf() { const T = this.tiposDe(); try { const v = JSON.parse(window.localStorage.getItem('granja-perfil') || 'null'); if (v && T[v.esp] && T[v.esp].indexOf(v.tipo) >= 0) return v; } catch (e) {} return { esp: 'Porcino', tipo: 'Cebo' }; }
+initProf() { const pr = this.loadProf(); try { window.addEventListener('storage', (e) => { if (e.key === 'granja-perfil') { const v = this.loadProf(); this.setState(Object.assign({ esp: v.esp, tipo: v.tipo }, this.blank(v.esp, v.tipo))); } }); } catch (e) {} return Object.assign({ esp: pr.esp, tipo: pr.tipo, perfilAbierto: false }, this.blank(pr.esp, pr.tipo)); }
+setProf(esp, tipo) { try { window.localStorage.setItem('granja-perfil', JSON.stringify({ esp, tipo })); } catch (e) {} this.setState(Object.assign({ esp, tipo }, this.blank(esp, tipo))); }
+chip(sel) { return 'min-height: 48px; padding: 0 16px; border-radius: 24px; font-size: 17px; font-weight: 700; border: 2px solid ' + (sel ? this.ac + '; background: ' + this.ac + '; color: #ffffff' : '#cfc8b2; background: #ffffff; color: #1f2a24'); }
+one(xs, key, extra) { return xs.map((x) => ({ label: x, style: this.chip(this.state[key] === x), pick: () => this.setState(Object.assign({ [key]: x }, extra || {})) })); }
+multi(xs, key) { const cur = this.state[key]; return xs.map((x) => ({ label: x, style: this.chip(cur.indexOf(x) >= 0), pick: () => this.setState({ [key]: cur.indexOf(x) >= 0 ? cur.filter((y) => y !== x) : cur.concat(x) }) })); }
+txt(key) { return { value: this.state[key], onChange: (e) => this.setState({ [key]: e.target.value }) }; }
+otro(v) { return v === 'Otro' || v === 'Otra' || v === 'Otro sitio' || v === 'Otra cosa'; }
+filled(v, t) { return !!v && (!this.otro(v) || (t || '').trim() !== ''); }
+val(v, t) { return (this.otro(v) ? t : v) || ''; }
+lugaresDe(k) { return { 'Porcino|Madres': ['Cubrición', 'Gestación', 'Maternidad', 'Enfermería'], 'Porcino|Destete': ['Sala 1', 'Sala 2', 'Sala 3', 'Enfermería'], 'Porcino|Cebo': ['Nave 1', 'Nave 2', 'Nave 3', 'Nave 4', 'Enfermería'], 'Bovino|Leche': ['Vacas en ordeño', 'Secas', 'Recría', 'Terneras', 'Enfermería'], 'Bovino|Carne': ['Patio 1', 'Patio 2', 'Patio 3', 'Enfermería'], 'Ovino|Leche': ['Ordeño', 'Paridera', 'Corderos', 'Enfermería'], 'Ovino|Carne': ['Aprisco', 'Paridera', 'Cebadero de corderos', 'Enfermería'] }[k]; }
+perfilVals() { const s = this.state, T = this.tiposDe(); return { perfil: s.esp + ' · ' + s.tipo, perfilAbierto: s.perfilAbierto, togglePerfil: () => this.setState({ perfilAbierto: !s.perfilAbierto }), especies: Object.keys(T).map((e) => ({ label: e, style: this.chip(s.esp === e), pick: () => this.setProf(e, T[e].indexOf(s.tipo) >= 0 ? s.tipo : T[e][0]) })), tipoPregunta: s.esp === 'Porcino' ? '¿Qué fase?' : '¿Carne o leche?', tiposPerfil: T[s.esp].map((t) => ({ label: t, style: this.chip(s.tipo === t), pick: () => this.setProf(s.esp, t) })) }; }
+btn(ok) { return 'min-height: 60px; border-radius: 16px; border: none; font-size: 20px; font-weight: 700; ' + (ok ? 'background: ' + this.ac + '; color: #ffffff' : 'background: #d8d2bf; color: #4a4a4a'); }
+datos(esp, tipo) {
+const ov = { an: ['Oveja', 'Cordero', 'Borrega', 'Carnero'], de: ['Nacimiento', 'Otra explotación', 'Otro'], a: ['Matadero', 'Cebadero', 'Otra explotación', 'Mercado', 'Otro'] };
+return {
+'Porcino|Madres': { an: ['Cerda', 'Reposición', 'Verraco', 'Lechón'], de: ['Otra granja', 'Otra nave', 'Otro'], a: ['Matadero', 'Granja de destete', 'Granja de cebo', 'Otra nave', 'Otro'] },
+'Porcino|Destete': { an: ['Lechón'], de: ['Granja de madres', 'Otra nave', 'Otro'], a: ['Granja de cebo', 'Matadero', 'Otra nave', 'Otro'] },
+'Porcino|Cebo': { an: ['Cebo'], de: ['Granja de destete', 'Granja de madres', 'Otra nave', 'Otro'], a: ['Matadero', 'Otra granja', 'Otra nave', 'Otro'] },
+'Bovino|Leche': { an: ['Vaca', 'Novilla', 'Ternero', 'Toro'], de: ['Nacimiento', 'Otra explotación', 'Otro'], a: ['Matadero', 'Otra explotación', 'Cebadero', 'Mercado', 'Otro'] },
+'Bovino|Carne': { an: ['Ternero', 'Añojo', 'Vaca', 'Toro'], de: ['Nacimiento', 'Otra explotación', 'Mercado', 'Otro'], a: ['Matadero', 'Otra explotación', 'Mercado', 'Otro'] },
+'Ovino|Leche': ov, 'Ovino|Carne': ov
+}[esp + '|' + tipo];
+}
+blank(esp, tipo) { const d = this.datos(esp, tipo); return { mov: (this.state && this.state.mov) || 'Entrada', lugar: this.lugaresDe(esp + '|' + tipo)[0], n: 1, cat: d.an[0], catT: '', sitio: null, sitioT: '', crotal: '', madre: '', guia: '', guiaNum: '', rega: '', leyendo: false, leidoTxt: '', fotos: 0, saved: false }; }
+renderVals() {
+const s = this.state, d = this.datos(s.esp, s.tipo), ent = s.mov === 'Entrada';
+const bov = s.esp === 'Bovino', nac = ent && s.sitio === 'Nacimiento';
+const pideCrotales = bov && !nac, pideMadre = bov && nac;
+const ok = this.filled(s.cat, s.catT) && this.filled(s.sitio, s.sitioT) && (!pideCrotales || s.crotal.trim() !== '') && (!pideMadre || s.madre.trim() !== '');
+const cuanto = pideCrotales ? this.val(s.cat, s.catT) + ' ' + s.crotal : s.n + ' × ' + this.val(s.cat, s.catT).toLowerCase();
+return Object.assign(this.perfilVals(), {
+saved: s.saved, editing: !s.saved, n: s.n, pideCrotales, pideMadre, cuenta: !pideCrotales,
+pideGuia: !nac && s.sitio !== 'Otra nave', leida: s.guia !== '' && !s.leyendo, guia: s.guia, leyendo: s.leyendo, hayLeido: s.leidoTxt !== '' && !s.leyendo, leidoTxt: s.leidoTxt,
+guiaNumTxt: this.txt('guiaNum'), regaTxt: this.txt('rega'), regaLabel: ent ? 'Explotación de origen (código REGA)' : 'Explotación de destino (código REGA)',
+leerGuia: () => { if (s.fotos === 0) { const sit = (ent ? d.de : d.a).filter((x) => x !== 'Nacimiento' && x !== 'Otra nave' && !this.otro(x))[0]; this.setState({ fotos: 1, guia: 'foto', guiaNum: '30/2026/041871', rega: 'ES300300000123', leidoTxt: 'Leído de la foto: guía 30/2026/041871 · REGA ES300300000123 · ' + (bov ? '2 crotales' : '25 animales') + '. Compruébalo.', sitio: sit, cat: d.an[d.an.length > 1 && !bov ? 1 : 0], n: bov ? 1 : 25, crotal: bov ? 'ES0123456789, ES0123456790' : s.crotal }); } else { const f = s.fotos + 1; this.setState({ fotos: f, n: bov ? s.n : s.n + 15, crotal: bov ? s.crotal + ', ES01234567' + (90 + f) + ', ES01234567' + (96 + f) : s.crotal }); } },
+sinFoto: s.fotos === 0, fotosTxt: s.fotos === 1 ? 'Leída 1 foto de la guía' : 'Leídas ' + s.fotos + ' fotos de la guía',
+summary: s.mov + ': ' + cuanto + (pideMadre ? ' (madre ' + s.madre + ')' : '') + ' · ' + (ent ? 'de ' : 'a ') + this.val(s.sitio, s.sitioT).toLowerCase() + ' · ' + s.lugar + (s.guiaNum ? ' · guía ' + s.guiaNum : '') + (s.rega ? ' · REGA ' + s.rega : '') + (s.fotos ? ' · ' + s.fotos + (s.fotos === 1 ? ' foto' : ' fotos') : ''),
+aviso: bov ? 'En bovino, cada movimiento y nacimiento se comunica al registro oficial; en la app real se prepararía solo.' : 'Queda en el libro de registro con fecha y quién lo apuntó.',
+movs: ['Entrada', 'Salida'].map((x) => ({ label: x, pick: () => this.setState({ mov: x, sitio: null }), style: 'min-height: 48px; border-radius: 10px; border: none; font-size: 18px; font-weight: 700; ' + (s.mov === x ? 'background: #ffffff; color: ' + this.ac + '; box-shadow: 0 1px 3px rgba(0,0,0,.15)' : 'background: transparent; color: #3f4a44') })),
+sitioPregunta: ent ? '¿De dónde vienen?' : '¿A dónde van?',
+sitios: this.one(ent ? d.de : d.a, 'sitio'), sitioOtro: this.otro(s.sitio), sitioTxt: this.txt('sitioT'),
+cats: this.one(d.an.concat('Otro'), 'cat'), catOtro: this.otro(s.cat), catTxt: this.txt('catT'),
+crotalTxt: this.txt('crotal'), madreTxt: this.txt('madre'),
+lugarPregunta: ent ? '¿A dónde van dentro de la granja?' : '¿De dónde salen?',
+lugares: this.one(this.lugaresDe(s.esp + '|' + s.tipo), 'lugar'),
+menos: () => this.setState({ n: Math.max(1, s.n - 1) }), mas: () => this.setState({ n: s.n + 1 }),
+menos10: () => this.setState({ n: Math.max(1, s.n - 10) }), mas10: () => this.setState({ n: s.n + 10 }),
+guardar: () => { if (ok) this.setState({ saved: true }); }, guardarStyle: this.btn(ok),
+again: () => this.setState(this.blank(s.esp, s.tipo))
+});
+}
+}
+</script>
+</body>
+</html>

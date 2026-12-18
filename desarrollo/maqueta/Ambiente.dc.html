@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ambiente</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#ffffff;text-decoration:none}a:hover{color:#ffd21f}
+button,input{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 844px; box-sizing: border-box; background: #f4f1e8; font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; color: #1f2a24; display: flex; flex-direction: column">
+<div style="background: #0f6e6e; color: #ffffff; padding: 16px 20px 18px; display: flex; flex-direction: column; gap: 8px">
+<a href="Main.dc.html" style="font-size: 16px; font-weight: 700; min-height: 32px; display: flex; align-items: center">← Inicio</a>
+<h1 style="margin: 0; font-size: 30px; line-height: 1.1; font-weight: 700">Ambiente</h1>
+<button onClick="{{ togglePerfil }}" style="align-self: flex-start; min-height: 40px; padding: 0 14px; border-radius: 20px; border: 2px solid rgba(255,255,255,0.7); background: rgba(255,255,255,0.14); color: #ffffff; font-size: 16px; font-weight: 700">{{ perfil }} · cambiar</button>
+</div>
+<sc-if value="{{ perfilAbierto }}" hint-placeholder-val="{{ false }}">
+<div style="background: #ffffff; border-bottom: 2px solid #d8d2bf; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 17px; font-weight: 700">¿Qué animales tiene la granja?</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ especies }}" as="c" hint-placeholder-count="3"><button onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button></sc-for>
+</div>
+<div style="font-size: 17px; font-weight: 700">{{ tipoPregunta }}</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ tiposPerfil }}" as="c" hint-placeholder-count="3"><button onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button></sc-for>
+</div>
+<button onClick="{{ togglePerfil }}" style="min-height: 48px; border-radius: 12px; border: none; background: #0f6e6e; color: #ffffff; font-size: 17px; font-weight: 700">Listo</button>
+</div>
+</sc-if>
+<sc-if value="{{ saved }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 24px 16px; display: flex; flex-direction: column; gap: 16px">
+<div style="background: #def1f0; border: 2px solid #0f6e6e; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 22px; font-weight: 700">✓ Apuntado</div>
+<div style="font-size: 17px; line-height: 1.4">{{ summary }}</div>
+<div style="font-size: 15px; color: #3f4a44; line-height: 1.4">{{ aviso }}</div>
+</div>
+<button onClick="{{ again }}" style="min-height: 56px; border-radius: 14px; border: 2px solid #0f6e6e; background: #ffffff; color: #0f6e6e; font-size: 18px; font-weight: 700">Apuntar otro sitio</button>
+</div>
+</sc-if>
+<sc-if value="{{ editing }}" hint-placeholder-val="{{ true }}">
+<div style="padding: 16px 16px 24px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 18px; font-weight: 700">¿Dónde?</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ lugares }}" as="c" hint-placeholder-count="5"><button onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button></sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 18px; font-weight: 700">Temperatura</div>
+<div style="display: flex; align-items: center; gap: 12px">
+<button onClick="{{ tMenos }}" aria-label="Un grado menos" style="width: 56px; height: 56px; border-radius: 14px; border: 2px solid #cfc8b2; background: #ffffff; color: #1f2a24; font-size: 28px; font-weight: 700">−</button>
+<div style="min-width: 90px; text-align: center; font-size: 34px; font-weight: 700">{{ temp }} °C</div>
+<button onClick="{{ tMas }}" aria-label="Un grado más" style="width: 56px; height: 56px; border-radius: 14px; border: 2px solid #cfc8b2; background: #ffffff; color: #1f2a24; font-size: 28px; font-weight: 700">+</button>
+</div>
+<div style="{{ tempNotaStyle }}">{{ tempNota }}</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 18px; font-weight: 700">Ventilación</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ ventis }}" as="c" hint-placeholder-count="3"><button onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button></sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 18px; font-weight: 700">{{ calefTitulo }}</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ calefs }}" as="c" hint-placeholder-count="3"><button onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button></sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 18px; font-weight: 700">Alarma de la ventilación</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ alarmas }}" as="c" hint-placeholder-count="4"><button onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button></sc-for>
+</div>
+</div>
+<div style="background: #ffffff; border: 2px solid #cfc8b2; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-size: 18px; font-weight: 700">Gases</div>
+<div style="font-size: 15px; color: #3f4a44; line-height: 1.4">{{ gasesNota }}</div>
+</div>
+<sc-if value="{{ midiendo }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 16px; font-weight: 700">Amoniaco <span style="font-weight: 400; color: #3f4a44">{{ nh3Lim }}</span></div>
+<div style="display: flex; align-items: center; gap: 12px">
+<button onClick="{{ nMenos }}" aria-label="Menos" style="width: 52px; height: 52px; border-radius: 14px; border: 2px solid #cfc8b2; background: #ffffff; color: #1f2a24; font-size: 26px; font-weight: 700">−</button>
+<div style="{{ nh3Style }}">{{ nh3 }} ppm</div>
+<button onClick="{{ nMas }}" aria-label="Más" style="width: 52px; height: 52px; border-radius: 14px; border: 2px solid #cfc8b2; background: #ffffff; color: #1f2a24; font-size: 26px; font-weight: 700">+</button>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 16px; font-weight: 700">CO₂ <span style="font-weight: 400; color: #3f4a44">{{ co2Lim }}</span></div>
+<div style="display: flex; align-items: center; gap: 12px">
+<button onClick="{{ cMenos }}" aria-label="Menos" style="width: 52px; height: 52px; border-radius: 14px; border: 2px solid #cfc8b2; background: #ffffff; color: #1f2a24; font-size: 26px; font-weight: 700">−</button>
+<div style="{{ co2Style }}">{{ co2 }} ppm</div>
+<button onClick="{{ cMas }}" aria-label="Más" style="width: 52px; height: 52px; border-radius: 14px; border: 2px solid #cfc8b2; background: #ffffff; color: #1f2a24; font-size: 26px; font-weight: 700">+</button>
+</div>
+</div>
+</sc-if>
+<button onClick="{{ toggleGases }}" style="min-height: 44px; border-radius: 12px; border: none; background: transparent; color: #0f6e6e; font-size: 16px; font-weight: 700; text-decoration: underline">{{ gasesBoton }}</button>
+</div>
+<sc-if value="{{ fuera }}" hint-placeholder-val="{{ false }}">
+<div style="background: #fbeae5; border: 2px solid #a63a1f; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 18px; font-weight: 700; color: #8a2a12">Algo está fuera de lo normal. ¿Qué has hecho?</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ medidas }}" as="c" hint-placeholder-count="5"><button onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button></sc-for>
+</div>
+<sc-if value="{{ medidaOtro }}" hint-placeholder-val="{{ false }}">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 16px">¿Qué otra cosa?<input value="{{ medidaTxt.value }}" onChange="{{ medidaTxt.onChange }}" placeholder="Escríbelo" style="min-height: 52px; border-radius: 12px; border: 2px solid #a63a1f; padding: 0 14px; font-size: 17px; cursor: text"></label>
+</sc-if>
+</div>
+</sc-if>
+<button onClick="{{ guardar }}" style="{{ guardarStyle }}">Guardar</button>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.ac = '#0f6e6e'; this.state = this.initProf(); }
+tiposDe() { return { Porcino: ['Madres', 'Destete', 'Cebo'], Bovino: ['Leche', 'Carne'], Ovino: ['Leche', 'Carne'] }; }
+loadProf() { const T = this.tiposDe(); try { const v = JSON.parse(window.localStorage.getItem('granja-perfil') || 'null'); if (v && T[v.esp] && T[v.esp].indexOf(v.tipo) >= 0) return v; } catch (e) {} return { esp: 'Porcino', tipo: 'Cebo' }; }
+initProf() { const pr = this.loadProf(); try { window.addEventListener('storage', (e) => { if (e.key === 'granja-perfil') { const v = this.loadProf(); this.setState(Object.assign({ esp: v.esp, tipo: v.tipo }, this.blank(v.esp, v.tipo))); } }); } catch (e) {} return Object.assign({ esp: pr.esp, tipo: pr.tipo, perfilAbierto: false }, this.blank(pr.esp, pr.tipo)); }
+setProf(esp, tipo) { try { window.localStorage.setItem('granja-perfil', JSON.stringify({ esp, tipo })); } catch (e) {} this.setState(Object.assign({ esp, tipo }, this.blank(esp, tipo))); }
+chip(sel) { return 'min-height: 48px; padding: 0 16px; border-radius: 24px; font-size: 17px; font-weight: 700; border: 2px solid ' + (sel ? this.ac + '; background: ' + this.ac + '; color: #ffffff' : '#cfc8b2; background: #ffffff; color: #1f2a24'); }
+one(xs, key, extra) { return xs.map((x) => ({ label: x, style: this.chip(this.state[key] === x), pick: () => this.setState(Object.assign({ [key]: x }, extra || {})) })); }
+multi(xs, key) { const cur = this.state[key]; return xs.map((x) => ({ label: x, style: this.chip(cur.indexOf(x) >= 0), pick: () => this.setState({ [key]: cur.indexOf(x) >= 0 ? cur.filter((y) => y !== x) : cur.concat(x) }) })); }
+txt(key) { return { value: this.state[key], onChange: (e) => this.setState({ [key]: e.target.value }) }; }
+otro(v) { return v === 'Otro' || v === 'Otra' || v === 'Otro sitio' || v === 'Otra cosa'; }
+filled(v, t) { return !!v && (!this.otro(v) || (t || '').trim() !== ''); }
+val(v, t) { return (this.otro(v) ? t : v) || ''; }
+lugaresDe(k) { return { 'Porcino|Madres': ['Cubrición', 'Gestación', 'Maternidad', 'Enfermería'], 'Porcino|Destete': ['Sala 1', 'Sala 2', 'Sala 3', 'Enfermería'], 'Porcino|Cebo': ['Nave 1', 'Nave 2', 'Nave 3', 'Nave 4', 'Enfermería'], 'Bovino|Leche': ['Vacas en ordeño', 'Secas', 'Recría', 'Terneras', 'Enfermería'], 'Bovino|Carne': ['Patio 1', 'Patio 2', 'Patio 3', 'Enfermería'], 'Ovino|Leche': ['Ordeño', 'Paridera', 'Corderos', 'Enfermería'], 'Ovino|Carne': ['Aprisco', 'Paridera', 'Cebadero de corderos', 'Enfermería'] }[k]; }
+perfilVals() { const s = this.state, T = this.tiposDe(); return { perfil: s.esp + ' · ' + s.tipo, perfilAbierto: s.perfilAbierto, togglePerfil: () => this.setState({ perfilAbierto: !s.perfilAbierto }), especies: Object.keys(T).map((e) => ({ label: e, style: this.chip(s.esp === e), pick: () => this.setProf(e, T[e].indexOf(s.tipo) >= 0 ? s.tipo : T[e][0]) })), tipoPregunta: s.esp === 'Porcino' ? '¿Qué fase?' : '¿Carne o leche?', tiposPerfil: T[s.esp].map((t) => ({ label: t, style: this.chip(s.tipo === t), pick: () => this.setProf(s.esp, t) })) }; }
+btn(ok) { return 'min-height: 60px; border-radius: 16px; border: none; font-size: 20px; font-weight: 700; ' + (ok ? 'background: ' + this.ac + '; color: #ffffff' : 'background: #d8d2bf; color: #4a4a4a'); }
+rango(k) { return { 'Porcino|Madres': [18, 22], 'Porcino|Destete': [24, 28], 'Porcino|Cebo': [18, 24], 'Bovino|Leche': [5, 25], 'Bovino|Carne': [0, 30], 'Ovino|Leche': [0, 30], 'Ovino|Carne': [0, 30] }[k]; }
+blank(esp, tipo) { const r = this.rango(esp + '|' + tipo), por = esp === 'Porcino'; return { lugar: this.lugaresDe(esp + '|' + tipo)[0], temp: por ? Math.round((r[0] + r[1]) / 2) : 18, venti: 'Funciona bien', calef: por ? 'Funciona bien' : 'No tiene', alarma: por ? 'Hoy no la he probado' : 'No hay alarma', gases: por, nh3: 10, co2: 1500, medida: [], medidaT: '', saved: false }; }
+renderVals() {
+const s = this.state, k = s.esp + '|' + s.tipo, r = this.rango(k), por = s.esp === 'Porcino';
+const tFuera = s.temp < r[0] || s.temp > r[1];
+const nAlto = por && s.gases && s.nh3 > 20, cAlto = por && s.gases && s.co2 > 3000;
+const fallo = s.venti === 'Falla' || s.calef === 'Falla' || s.alarma === 'No suena';
+const fuera = tFuera || nAlto || cAlto || fallo;
+const medidaOtro = s.medida.indexOf('Otra') >= 0;
+const ok = !fuera || (s.medida.length > 0 && (!medidaOtro || s.medidaT.trim() !== ''));
+const num = (alto) => 'min-width: 120px; text-align: center; font-size: 28px; font-weight: 700; color: ' + (alto ? '#a63a1f' : '#1f2a24');
+return Object.assign(this.perfilVals(), {
+saved: s.saved, editing: !s.saved, fuera, midiendo: s.gases,
+temp: s.temp, nh3: s.nh3, co2: s.co2.toLocaleString('es-ES'),
+summary: s.lugar + ' · ' + s.temp + ' °C · ventilación: ' + s.venti.toLowerCase() + ' · calefacción: ' + s.calef.toLowerCase() + (s.gases ? ' · NH₃ ' + s.nh3 + ' ppm · CO₂ ' + s.co2 + ' ppm' : ''),
+aviso: fallo ? 'Se ha abierto una incidencia y se ha avisado al encargado.' : 'Queda guardado con fecha y quién lo apuntó.',
+tempNota: por ? (tFuera ? 'Fuera del rango de ejemplo para esta fase (' + r[0] + '–' + r[1] + ' °C)' : 'Dentro del rango de ejemplo para esta fase (' + r[0] + '–' + r[1] + ' °C)') : (tFuera ? 'Hace mucho calor: más de ' + r[1] + ' °C (aviso de ejemplo)' : 'Aviso por calor a partir de ' + r[1] + ' °C (ejemplo)'),
+tempNotaStyle: 'font-size: 15px; font-weight: 700; color: ' + (tFuera ? '#a63a1f' : '#0f6e6e'),
+lugares: this.one(this.lugaresDe(k), 'lugar'),
+ventis: this.one(por ? ['Funciona bien', 'Falla'] : ['Funciona bien', 'Falla', 'Natural, sin ventiladores'], 'venti'),
+calefTitulo: s.esp === 'Porcino' ? (s.tipo === 'Cebo' ? 'Calefacción' : 'Calefacción (focos y placas)') : (s.esp === 'Bovino' ? 'Calefacción (terneras)' : 'Calefacción (corderos)'),
+calefs: this.one(['Funciona bien', 'Falla', 'No tiene'], 'calef'),
+alarmas: this.one(por ? ['Probada, suena', 'No suena', 'Hoy no la he probado'] : ['Probada, suena', 'No suena', 'Hoy no la he probado', 'No hay alarma'], 'alarma'),
+gasesNota: por ? 'Toca medirlos este mes: el último control fue hace 29 días.' : 'En vacuno y ovino no hay un límite en números como en porcino. Apúntalos solo si los medís.',
+nh3Lim: por ? '(máx. 20 ppm)' : '', co2Lim: por ? '(máx. 3.000 ppm)' : '',
+nh3Style: num(nAlto), co2Style: num(cAlto),
+gasesBoton: s.gases ? 'Hoy no mido gases' : 'Medir gases',
+toggleGases: () => this.setState({ gases: !s.gases }),
+medidas: this.multi(por ? ['Más ventilación', 'Retirar purín', 'Ajustar calefacción', 'Avisar al encargado', 'Otra'] : ['Más ventilación', 'Encender ventiladores o duchas', 'Más agua y sombra', 'Avisar al encargado', 'Otra'], 'medida'), medidaOtro, medidaTxt: this.txt('medidaT'),
+tMenos: () => this.setState({ temp: s.temp - 1 }), tMas: () => this.setState({ temp: s.temp + 1 }),
+nMenos: () => this.setState({ nh3: Math.max(0, s.nh3 - 1) }), nMas: () => this.setState({ nh3: s.nh3 + 1 }),
+cMenos: () => this.setState({ co2: Math.max(0, s.co2 - 100) }), cMas: () => this.setState({ co2: s.co2 + 100 }),
+guardar: () => { if (ok) this.setState({ saved: true }); }, guardarStyle: this.btn(ok),
+again: () => this.setState(this.blank(s.esp, s.tipo))
+});
+}
+}
+</script>
+</body>
+</html>

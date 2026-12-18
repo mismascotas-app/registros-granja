@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Limpieza y plagas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#ffffff;text-decoration:none}a:hover{color:#ffd21f}
+button,input{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 844px; box-sizing: border-box; background: #f4f1e8; font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; color: #1f2a24; display: flex; flex-direction: column">
+<div style="background: #1d5f86; color: #ffffff; padding: 16px 20px 18px; display: flex; flex-direction: column; gap: 8px">
+<a href="Main.dc.html" style="font-size: 16px; font-weight: 700; min-height: 32px; display: flex; align-items: center">← Inicio</a>
+<h1 style="margin: 0; font-size: 30px; line-height: 1.1; font-weight: 700">Limpieza y plagas</h1>
+<button onClick="{{ togglePerfil }}" style="align-self: flex-start; min-height: 40px; padding: 0 14px; border-radius: 20px; border: 2px solid rgba(255,255,255,0.7); background: rgba(255,255,255,0.14); color: #ffffff; font-size: 16px; font-weight: 700">{{ perfil }} · cambiar</button>
+</div>
+<sc-if value="{{ perfilAbierto }}" hint-placeholder-val="{{ false }}">
+<div style="background: #ffffff; border-bottom: 2px solid #d8d2bf; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 17px; font-weight: 700">¿Qué animales tiene la granja?</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ especies }}" as="c" hint-placeholder-count="3"><button onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button></sc-for>
+</div>
+<div style="font-size: 17px; font-weight: 700">{{ tipoPregunta }}</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ tiposPerfil }}" as="c" hint-placeholder-count="3"><button onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button></sc-for>
+</div>
+<button onClick="{{ togglePerfil }}" style="min-height: 48px; border-radius: 12px; border: none; background: #1d5f86; color: #ffffff; font-size: 17px; font-weight: 700">Listo</button>
+</div>
+</sc-if>
+<sc-if value="{{ saved }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 24px 16px; display: flex; flex-direction: column; gap: 16px">
+<div style="background: #e2f0f7; border: 2px solid #1d5f86; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 22px; font-weight: 700">✓ Apuntado</div>
+<div style="font-size: 17px; line-height: 1.4">{{ summary }}</div>
+<div style="font-size: 15px; color: #3f4a44; line-height: 1.4">{{ aviso }}</div>
+</div>
+<button onClick="{{ again }}" style="min-height: 56px; border-radius: 14px; border: 2px solid #1d5f86; background: #ffffff; color: #1d5f86; font-size: 18px; font-weight: 700">Apuntar otra</button>
+</div>
+</sc-if>
+<sc-if value="{{ editing }}" hint-placeholder-val="{{ true }}">
+<div style="padding: 16px 16px 24px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 18px; font-weight: 700">¿Qué has hecho? <span style="font-weight: 400; color: #3f4a44">(puedes marcar varias)</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ acciones }}" as="c" hint-placeholder-count="6"><button onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button></sc-for>
+</div>
+<sc-if value="{{ accOtro }}" hint-placeholder-val="{{ false }}">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 16px">¿Qué otra cosa?<input value="{{ accTxt.value }}" onChange="{{ accTxt.onChange }}" placeholder="Escríbelo" style="min-height: 52px; border-radius: 12px; border: 2px solid #1d5f86; padding: 0 14px; font-size: 17px; cursor: text"></label>
+</sc-if>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 18px; font-weight: 700">¿Dónde?</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ sitios }}" as="c" hint-placeholder-count="9"><button onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button></sc-for>
+</div>
+<sc-if value="{{ sitOtro }}" hint-placeholder-val="{{ false }}">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 16px">¿Qué sitio?<input value="{{ sitTxt.value }}" onChange="{{ sitTxt.onChange }}" placeholder="Escríbelo" style="min-height: 52px; border-radius: 12px; border: 2px solid #1d5f86; padding: 0 14px; font-size: 17px; cursor: text"></label>
+</sc-if>
+</div>
+<sc-if value="{{ hayProductos }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 18px; font-weight: 700">¿Con qué producto?</div>
+<sc-for list="{{ productos }}" as="c" hint-placeholder-count="2">
+<div style="background: #ffffff; border: 2px solid #cfc8b2; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 15px; color: #3f4a44">{{ c.accion }}</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 18px; font-weight: 700">{{ c.prod }}</span><span style="font-size: 16px">Lote {{ c.lote }}</span><span style="font-size: 14px; color: #3f4a44">📷 {{ c.foto }}</span></div>
+<button onClick="{{ c.cambiar }}" style="min-height: 44px; padding: 0 14px; border-radius: 12px; border: 2px solid #1d5f86; background: #ffffff; color: #1d5f86; font-size: 16px; font-weight: 700; flex-shrink: 0">{{ c.boton }}</button>
+</div>
+<sc-if value="{{ c.editando }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<button onClick="{{ c.foto2 }}" style="min-height: 56px; border-radius: 14px; border: 2px solid #1d5f86; background: #e2f0f7; color: #123f5a; font-size: 17px; font-weight: 700">📷 Foto de la etiqueta o del albarán</button>
+<div style="font-size: 15px; color: #3f4a44">O escríbelo a mano:</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 16px">Producto<input value="{{ c.prod }}" onChange="{{ c.onProd }}" style="min-height: 52px; border-radius: 12px; border: 2px solid #1d5f86; padding: 0 14px; font-size: 17px; cursor: text"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 16px">Lote<input value="{{ c.lote }}" onChange="{{ c.onLote }}" style="min-height: 52px; border-radius: 12px; border: 2px solid #1d5f86; padding: 0 14px; font-size: 17px; cursor: text"></label>
+</div>
+</sc-if>
+</div>
+</sc-for>
+<div style="font-size: 15px; color: #3f4a44; line-height: 1.4">Sale el último producto y lote que se usó. Si cambia, se hace foto y desde entonces sale el nuevo. Cada foto se guarda como prueba.</div>
+</div>
+</sc-if>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 18px; font-weight: 700">¿Quién lo ha hecho?</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ quienes }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button></sc-for>
+</div>
+<sc-if value="{{ esEmpresa }}" hint-placeholder-val="{{ false }}">
+<button style="min-height: 52px; border-radius: 14px; border: 2px dashed #9aa79d; background: transparent; color: #1f2a24; font-size: 16px; font-weight: 700">📷 Foto del parte de la empresa</button>
+</sc-if>
+</div>
+<button onClick="{{ guardar }}" style="{{ guardarStyle }}">Guardar</button>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.ac = '#1d5f86'; this.state = this.initProf(); }
+tiposDe() { return { Porcino: ['Madres', 'Destete', 'Cebo'], Bovino: ['Leche', 'Carne'], Ovino: ['Leche', 'Carne'] }; }
+loadProf() { const T = this.tiposDe(); try { const v = JSON.parse(window.localStorage.getItem('granja-perfil') || 'null'); if (v && T[v.esp] && T[v.esp].indexOf(v.tipo) >= 0) return v; } catch (e) {} return { esp: 'Porcino', tipo: 'Cebo' }; }
+initProf() { const pr = this.loadProf(); try { window.addEventListener('storage', (e) => { if (e.key === 'granja-perfil') { const v = this.loadProf(); this.setState(Object.assign({ esp: v.esp, tipo: v.tipo }, this.blank(v.esp, v.tipo))); } }); } catch (e) {} return Object.assign({ esp: pr.esp, tipo: pr.tipo, perfilAbierto: false }, this.blank(pr.esp, pr.tipo)); }
+setProf(esp, tipo) { try { window.localStorage.setItem('granja-perfil', JSON.stringify({ esp, tipo })); } catch (e) {} this.setState(Object.assign({ esp, tipo }, this.blank(esp, tipo))); }
+chip(sel) { return 'min-height: 48px; padding: 0 16px; border-radius: 24px; font-size: 17px; font-weight: 700; border: 2px solid ' + (sel ? this.ac + '; background: ' + this.ac + '; color: #ffffff' : '#cfc8b2; background: #ffffff; color: #1f2a24'); }
+one(xs, key, extra) { return xs.map((x) => ({ label: x, style: this.chip(this.state[key] === x), pick: () => this.setState(Object.assign({ [key]: x }, extra || {})) })); }
+multi(xs, key) { const cur = this.state[key]; return xs.map((x) => ({ label: x, style: this.chip(cur.indexOf(x) >= 0), pick: () => this.setState({ [key]: cur.indexOf(x) >= 0 ? cur.filter((y) => y !== x) : cur.concat(x) }) })); }
+txt(key) { return { value: this.state[key], onChange: (e) => this.setState({ [key]: e.target.value }) }; }
+otro(v) { return v === 'Otro' || v === 'Otra' || v === 'Otro sitio' || v === 'Otra cosa'; }
+filled(v, t) { return !!v && (!this.otro(v) || (t || '').trim() !== ''); }
+val(v, t) { return (this.otro(v) ? t : v) || ''; }
+lugaresDe(k) { return { 'Porcino|Madres': ['Cubrición', 'Gestación', 'Maternidad', 'Enfermería'], 'Porcino|Destete': ['Sala 1', 'Sala 2', 'Sala 3', 'Enfermería'], 'Porcino|Cebo': ['Nave 1', 'Nave 2', 'Nave 3', 'Nave 4', 'Enfermería'], 'Bovino|Leche': ['Vacas en ordeño', 'Secas', 'Recría', 'Terneras', 'Enfermería'], 'Bovino|Carne': ['Patio 1', 'Patio 2', 'Patio 3', 'Enfermería'], 'Ovino|Leche': ['Ordeño', 'Paridera', 'Corderos', 'Enfermería'], 'Ovino|Carne': ['Aprisco', 'Paridera', 'Cebadero de corderos', 'Enfermería'] }[k]; }
+perfilVals() { const s = this.state, T = this.tiposDe(); return { perfil: s.esp + ' · ' + s.tipo, perfilAbierto: s.perfilAbierto, togglePerfil: () => this.setState({ perfilAbierto: !s.perfilAbierto }), especies: Object.keys(T).map((e) => ({ label: e, style: this.chip(s.esp === e), pick: () => this.setProf(e, T[e].indexOf(s.tipo) >= 0 ? s.tipo : T[e][0]) })), tipoPregunta: s.esp === 'Porcino' ? '¿Qué fase?' : '¿Carne o leche?', tiposPerfil: T[s.esp].map((t) => ({ label: t, style: this.chip(s.tipo === t), pick: () => this.setProf(s.esp, t) })) }; }
+btn(ok) { return 'min-height: 60px; border-radius: 16px; border: none; font-size: 20px; font-weight: 700; ' + (ok ? 'background: ' + this.ac + '; color: #ffffff' : 'background: #d8d2bf; color: #4a4a4a'); }
+sitiosDe(k) { return { 'Porcino|Madres': ['Cubrición', 'Gestación', 'Maternidad', 'Enfermería', 'Silos', 'Depósito de agua'], 'Porcino|Destete': ['Sala 1', 'Sala 2', 'Sala 3', 'Enfermería', 'Silos', 'Depósito de agua'], 'Porcino|Cebo': ['Nave 1', 'Nave 2', 'Nave 3', 'Nave 4', 'Enfermería', 'Silos', 'Depósito de agua'], 'Bovino|Leche': ['Sala de ordeño', 'Tanque de leche', 'Cubículos', 'Parideras', 'Terneras', 'Bebederos', 'Silos', 'Depósito de agua'], 'Bovino|Carne': ['Patio 1', 'Patio 2', 'Patio 3', 'Enfermería', 'Bebederos', 'Silos', 'Depósito de agua'], 'Ovino|Leche': ['Sala de ordeño', 'Tanque de leche', 'Aprisco', 'Paridera', 'Bebederos', 'Silos'], 'Ovino|Carne': ['Aprisco', 'Paridera', 'Cebadero de corderos', 'Bebederos', 'Silos'] }[k].concat('Otro sitio'); }
+prodBase() { return { 'Limpieza': { p: 'Detergente', l: 'D-0311', f: 'albarán del 2 dic' }, 'Desinfección': { p: 'Desinfectante', l: 'L-2411', f: 'albarán del 2 dic' }, 'Desinsectación': { p: 'Insecticida', l: 'I-0925', f: 'etiqueta, 14 nov' }, 'Desratización': { p: 'Raticida en cebos', l: 'R-118', f: 'parte de la empresa, 30 nov' } }; }
+blank(esp, tipo) { return { acc: [], sit: [], accT: '', sitT: '', quien: 'Nosotros', edit: null, prods: (this.state && this.state.prods) || this.prodBase(), saved: false }; }
+setProd(a, f, v) { const p = Object.assign({}, this.state.prods); p[a] = Object.assign({}, p[a], { [f]: v }); this.setState({ prods: p }); }
+renderVals() {
+const s = this.state;
+const accOtro = s.acc.indexOf('Otra') >= 0, sitOtro = s.sit.indexOf('Otro sitio') >= 0;
+const ok = s.acc.length > 0 && s.sit.length > 0 && (!accOtro || s.accT.trim() !== '') && (!sitOtro || s.sitT.trim() !== '');
+const list = (xs, o, t) => xs.map((x) => (x === o ? t : x)).join(', ');
+const productos = s.acc.filter((a) => s.prods[a]).map((a) => { const pr = s.prods[a], ed = s.edit === a; return { accion: a, prod: pr.p, lote: pr.l, foto: 'Foto guardada: ' + pr.f, editando: ed, boton: ed ? 'Listo' : 'Cambiar', cambiar: () => this.setState({ edit: ed ? null : a }), onProd: (e) => this.setProd(a, 'p', e.target.value), onLote: (e) => this.setProd(a, 'l', e.target.value), foto2: () => { const p = Object.assign({}, s.prods); p[a] = { p: pr.p, l: pr.l.replace(/\d+$/, (n) => String(Number(n) + 7).padStart(n.length, '0')), f: 'etiqueta, hoy' }; this.setState({ prods: p, edit: null }); } }; });
+return Object.assign(this.perfilVals(), {
+saved: s.saved, editing: !s.saved, esEmpresa: s.quien === 'Una empresa',
+acciones: this.multi(['Limpieza', 'Desinfección', 'Vacío sanitario', 'Desinsectación', 'Desratización', 'Otra'], 'acc'), accOtro, accTxt: this.txt('accT'),
+sitios: this.multi(this.sitiosDe(s.esp + '|' + s.tipo), 'sit'), sitOtro, sitTxt: this.txt('sitT'),
+productos, hayProductos: productos.length > 0,
+quienes: this.one(['Nosotros', 'Una empresa'], 'quien'),
+summary: list(s.acc, 'Otra', s.accT) + ' · ' + list(s.sit, 'Otro sitio', s.sitT) + (productos.length ? ' · ' + productos.map((p) => p.prod + ' (lote ' + p.lote + ')').join(', ') : '') + ' · ' + (s.quien === 'Nosotros' ? 'hecho por la granja' : 'hecho por una empresa'),
+aviso: 'Se guarda con las fotos de producto y lote.',
+guardar: () => { if (ok) this.setState({ saved: true }); }, guardarStyle: this.btn(ok),
+again: () => this.setState(this.blank(s.esp, s.tipo))
+});
+}
+}
+</script>
+</body>
+</html>

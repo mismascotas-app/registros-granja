@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Mantenimiento</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#ffffff;text-decoration:none}a:hover{color:#ffd21f}
+button,input{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 844px; box-sizing: border-box; background: #f4f1e8; font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; color: #1f2a24; display: flex; flex-direction: column">
+<div style="background: #176b3a; color: #ffffff; padding: 16px 20px 18px; display: flex; flex-direction: column; gap: 8px">
+<a href="Main.dc.html" style="font-size: 16px; font-weight: 700; min-height: 32px; display: flex; align-items: center">← Inicio</a>
+<h1 style="margin: 0; font-size: 30px; line-height: 1.1; font-weight: 700">Mantenimiento</h1>
+<button onClick="{{ togglePerfil }}" style="align-self: flex-start; min-height: 40px; padding: 0 14px; border-radius: 20px; border: 2px solid rgba(255,255,255,0.7); background: rgba(255,255,255,0.14); color: #ffffff; font-size: 16px; font-weight: 700">{{ perfil }} · cambiar</button>
+</div>
+<sc-if value="{{ perfilAbierto }}" hint-placeholder-val="{{ false }}">
+<div style="background: #ffffff; border-bottom: 2px solid #d8d2bf; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 17px; font-weight: 700">¿Qué animales tiene la granja?</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ especies }}" as="c" hint-placeholder-count="3"><button onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button></sc-for>
+</div>
+<div style="font-size: 17px; font-weight: 700">{{ tipoPregunta }}</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ tiposPerfil }}" as="c" hint-placeholder-count="3"><button onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button></sc-for>
+</div>
+<button onClick="{{ togglePerfil }}" style="min-height: 48px; border-radius: 12px; border: none; background: #176b3a; color: #ffffff; font-size: 17px; font-weight: 700">Listo</button>
+</div>
+</sc-if>
+<sc-if value="{{ saved }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 24px 16px; display: flex; flex-direction: column; gap: 16px">
+<div style="background: #e6f2ea; border: 2px solid #176b3a; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 22px; font-weight: 700">✓ Apuntado</div>
+<div style="font-size: 17px; line-height: 1.4">{{ summary }}</div>
+<div style="font-size: 15px; color: #3f4a44; line-height: 1.4">{{ aviso }}</div>
+</div>
+<button onClick="{{ again }}" style="min-height: 56px; border-radius: 14px; border: 2px solid #176b3a; background: #ffffff; color: #176b3a; font-size: 18px; font-weight: 700">Apuntar otro</button>
+</div>
+</sc-if>
+<sc-if value="{{ editing }}" hint-placeholder-val="{{ true }}">
+<div style="padding: 16px 16px 24px; display: flex; flex-direction: column; gap: 20px">
+<sc-if value="{{ hayPendiente }}" hint-placeholder-val="{{ true }}">
+<div style="background: #fff4cc; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 15px; font-weight: 700">Pendiente de arreglar</div>
+<div style="font-size: 17px">{{ pendiente }}</div>
+<button onClick="{{ arreglarPendiente }}" style="min-height: 48px; border-radius: 12px; border: none; background: #176b3a; color: #ffffff; font-size: 17px; font-weight: 700">Ya está arreglado</button>
+</div>
+</sc-if>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 18px; font-weight: 700">¿Qué equipo?</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ equipos }}" as="c" hint-placeholder-count="8"><button onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button></sc-for>
+</div>
+<sc-if value="{{ eqOtro }}" hint-placeholder-val="{{ false }}">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 16px">¿Qué equipo?<input value="{{ eqTxt.value }}" onChange="{{ eqTxt.onChange }}" placeholder="Escríbelo" style="min-height: 52px; border-radius: 12px; border: 2px solid #176b3a; padding: 0 14px; font-size: 17px; cursor: text"></label>
+</sc-if>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 18px; font-weight: 700">¿Dónde?</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ lugares }}" as="c" hint-placeholder-count="6"><button onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button></sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 18px; font-weight: 700">¿Cómo ha quedado?</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ estados }}" as="c" hint-placeholder-count="3"><button onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button></sc-for>
+</div>
+</div>
+<button style="min-height: 52px; border-radius: 14px; border: 2px dashed #9aa79d; background: transparent; color: #1f2a24; font-size: 16px; font-weight: 700">+ Nota de voz o foto (opcional)</button>
+<button onClick="{{ guardar }}" style="{{ guardarStyle }}">Guardar</button>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.ac = '#176b3a'; this.state = this.initProf(); }
+tiposDe() { return { Porcino: ['Madres', 'Destete', 'Cebo'], Bovino: ['Leche', 'Carne'], Ovino: ['Leche', 'Carne'] }; }
+loadProf() { const T = this.tiposDe(); try { const v = JSON.parse(window.localStorage.getItem('granja-perfil') || 'null'); if (v && T[v.esp] && T[v.esp].indexOf(v.tipo) >= 0) return v; } catch (e) {} return { esp: 'Porcino', tipo: 'Cebo' }; }
+initProf() { const pr = this.loadProf(); try { window.addEventListener('storage', (e) => { if (e.key === 'granja-perfil') { const v = this.loadProf(); this.setState(Object.assign({ esp: v.esp, tipo: v.tipo }, this.blank(v.esp, v.tipo))); } }); } catch (e) {} return Object.assign({ esp: pr.esp, tipo: pr.tipo, perfilAbierto: false }, this.blank(pr.esp, pr.tipo)); }
+setProf(esp, tipo) { try { window.localStorage.setItem('granja-perfil', JSON.stringify({ esp, tipo })); } catch (e) {} this.setState(Object.assign({ esp, tipo }, this.blank(esp, tipo))); }
+chip(sel) { return 'min-height: 48px; padding: 0 16px; border-radius: 24px; font-size: 17px; font-weight: 700; border: 2px solid ' + (sel ? this.ac + '; background: ' + this.ac + '; color: #ffffff' : '#cfc8b2; background: #ffffff; color: #1f2a24'); }
+one(xs, key, extra) { return xs.map((x) => ({ label: x, style: this.chip(this.state[key] === x), pick: () => this.setState(Object.assign({ [key]: x }, extra || {})) })); }
+multi(xs, key) { const cur = this.state[key]; return xs.map((x) => ({ label: x, style: this.chip(cur.indexOf(x) >= 0), pick: () => this.setState({ [key]: cur.indexOf(x) >= 0 ? cur.filter((y) => y !== x) : cur.concat(x) }) })); }
+txt(key) { return { value: this.state[key], onChange: (e) => this.setState({ [key]: e.target.value }) }; }
+otro(v) { return v === 'Otro' || v === 'Otra' || v === 'Otro sitio' || v === 'Otra cosa'; }
+filled(v, t) { return !!v && (!this.otro(v) || (t || '').trim() !== ''); }
+val(v, t) { return (this.otro(v) ? t : v) || ''; }
+lugaresDe(k) { return { 'Porcino|Madres': ['Cubrición', 'Gestación', 'Maternidad', 'Enfermería'], 'Porcino|Destete': ['Sala 1', 'Sala 2', 'Sala 3', 'Enfermería'], 'Porcino|Cebo': ['Nave 1', 'Nave 2', 'Nave 3', 'Nave 4', 'Enfermería'], 'Bovino|Leche': ['Vacas en ordeño', 'Secas', 'Recría', 'Terneras', 'Enfermería'], 'Bovino|Carne': ['Patio 1', 'Patio 2', 'Patio 3', 'Enfermería'], 'Ovino|Leche': ['Ordeño', 'Paridera', 'Corderos', 'Enfermería'], 'Ovino|Carne': ['Aprisco', 'Paridera', 'Cebadero de corderos', 'Enfermería'] }[k]; }
+perfilVals() { const s = this.state, T = this.tiposDe(); return { perfil: s.esp + ' · ' + s.tipo, perfilAbierto: s.perfilAbierto, togglePerfil: () => this.setState({ perfilAbierto: !s.perfilAbierto }), especies: Object.keys(T).map((e) => ({ label: e, style: this.chip(s.esp === e), pick: () => this.setProf(e, T[e].indexOf(s.tipo) >= 0 ? s.tipo : T[e][0]) })), tipoPregunta: s.esp === 'Porcino' ? '¿Qué fase?' : '¿Carne o leche?', tiposPerfil: T[s.esp].map((t) => ({ label: t, style: this.chip(s.tipo === t), pick: () => this.setProf(s.esp, t) })) }; }
+btn(ok) { return 'min-height: 60px; border-radius: 16px; border: none; font-size: 20px; font-weight: 700; ' + (ok ? 'background: ' + this.ac + '; color: #ffffff' : 'background: #d8d2bf; color: #4a4a4a'); }
+equiposDe(k) { return { 'Porcino|Madres': ['Bebederos', 'Comederos', 'Ventilación', 'Calefacción', 'Focos y placas de calor', 'Jaulas de parto', 'Luz', 'Silo', 'Fosas de purín', 'Puertas y vallas'], 'Porcino|Destete': ['Bebederos', 'Tolvas', 'Ventilación', 'Calefacción', 'Luz', 'Silo', 'Slat y suelo', 'Fosas de purín'], 'Porcino|Cebo': ['Bebederos', 'Comederos', 'Ventilación', 'Calefacción', 'Luz', 'Silo', 'Slat y suelo', 'Fosas de purín', 'Puertas y vallas'], 'Bovino|Leche': ['Máquina de ordeño', 'Tanque de leche', 'Bebederos', 'Carro mezclador', 'Ventiladores y duchas', 'Cubículos y camas', 'Arrobadera', 'Luz', 'Silo'], 'Bovino|Carne': ['Bebederos', 'Comederos', 'Silo', 'Ventilación', 'Manga de manejo', 'Puertas y vallas', 'Luz'], 'Ovino|Leche': ['Máquina de ordeño', 'Tanque de leche', 'Bebederos', 'Comederos', 'Silo', 'Luz', 'Vallas'], 'Ovino|Carne': ['Bebederos', 'Comederos', 'Tolvas de corderos', 'Silo', 'Vallas', 'Luz'] }[k].concat('Otro'); }
+blank(esp, tipo) { return { eq: null, eqT: '', lugar: this.lugaresDe(esp + '|' + tipo)[0], est: null, saved: false, pendiente: true, texto: '' }; }
+renderVals() {
+const s = this.state, k = s.esp + '|' + s.tipo, lug = this.lugaresDe(k);
+const eqOtro = this.otro(s.eq);
+const ok = this.filled(s.eq, s.eqT) && !!s.est;
+const pend = s.esp === 'Porcino' ? 'Ventilador · ' + lug[1] : (k === 'Bovino|Leche' || k === 'Ovino|Leche' ? 'Máquina de ordeño · pierde vacío' : 'Bebedero · ' + lug[0]);
+return Object.assign(this.perfilVals(), {
+saved: s.saved, editing: !s.saved, hayPendiente: s.pendiente, pendiente: pend + ' · desde ayer', eqOtro, eqTxt: this.txt('eqT'),
+summary: s.texto || (this.val(s.eq, s.eqT) + ' · ' + s.lugar + ' · ' + (s.est || '').toLowerCase()),
+aviso: s.est === 'Hay que avisar' ? 'Queda como pendiente hasta que alguien marque que está arreglado.' : 'Queda guardado con fecha y quién lo hizo.',
+equipos: this.one(this.equiposDe(k), 'eq'),
+lugares: this.one(lug.concat('Fuera de las naves'), 'lugar'),
+estados: this.one(['Revisado, bien', 'Arreglado', 'Hay que avisar'], 'est'),
+arreglarPendiente: () => this.setState({ saved: true, pendiente: false, texto: pend + ' · arreglado. La incidencia queda cerrada.' }),
+guardar: () => { if (ok) this.setState({ saved: true, texto: '' }); }, guardarStyle: this.btn(ok),
+again: () => this.setState({ saved: false, eq: null, eqT: '', est: null, texto: '' })
+});
+}
+}
+</script>
+</body>
+</html>

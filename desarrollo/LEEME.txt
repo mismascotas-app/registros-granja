@@ -1,0 +1,4 @@
+Fuentes para rehacer la app:
+- maqueta/: pantallas de la maqueta (formato .dc.html).
+- pages*.py y common.py generan la maqueta; app.py + runtime.js + sw.js montan index.html.
+- apps-script/Codigo.gs: envío de correos (pendiente de publicar desde el Gmail de la app).
