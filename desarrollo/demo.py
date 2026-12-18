@@ -1,5 +1,5 @@
 import re, json, sys
-D = 'C:/Users/quiqu/AppData/Local/Temp/claude/s/425550053111/scratchpad/canvas/project/'
+D = __import__('os').environ.get('CANVAS', 'maqueta/')
 OUT = sys.argv[1]
 names = ['Granja', 'Main', 'Bajas', 'Movimientos', 'Limpieza', 'Ambiente', 'Mantenimiento', 'Incidencias', 'Exportar']
 tpls, comps = {}, []

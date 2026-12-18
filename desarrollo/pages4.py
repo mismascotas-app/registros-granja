@@ -1,5 +1,5 @@
 from common import *
-OUT = 'C:/Users/quiqu/AppData/Local/Temp/claude/s/425550053111/scratchpad/canvas/project/'
+OUT = __import__('os').environ.get('CANVAS', 'maqueta/')
 AC = '#1f2a24'
 form = ('<button onClick="{{ inspeccion }}" style="{{ inspStyle }}"><span style="font-size: 19px; font-weight: 700">🗂️ Preparar para una inspección</span><span style="font-size: 15px; font-weight: 400">{{ inspSub }}</span></button>\n'
  + q('¿Qué registros? <span style="font-weight: 400; color: #3f4a44">(puedes marcar varios)</span>', 'regs', 7)

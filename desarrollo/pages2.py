@@ -1,5 +1,5 @@
 from common import *
-OUT = 'C:/Users/quiqu/AppData/Local/Temp/claude/s/425550053111/scratchpad/canvas/project/'
+OUT = __import__('os').environ.get('CANVAS', 'maqueta/')
 def w(name, s): open(OUT + name, 'w', encoding='utf-8').write(s)
 
 # ---------------- LIMPIEZA ----------------
@@ -24,7 +24,7 @@ form = (q('¿Qué has hecho? <span style="font-weight: 400; color: #3f4a44">(pue
  + q('¿Quién lo ha hecho?', 'quienes', 2, extra='<sc-if value="{{ esEmpresa }}" hint-placeholder-val="{{ false }}">\n' + PHOTO('📷 Foto del parte de la empresa') + '</sc-if>\n')
  + GUARDAR)
 js = r'''
-sitiosDe(k) { return { 'Porcino|Madres': ['Cubrición', 'Gestación', 'Maternidad', 'Enfermería', 'Silos', 'Depósito de agua'], 'Porcino|Destete': ['Sala 1', 'Sala 2', 'Sala 3', 'Enfermería', 'Silos', 'Depósito de agua'], 'Porcino|Cebo': ['Nave 1', 'Nave 2', 'Nave 3', 'Nave 4', 'Enfermería', 'Silos', 'Depósito de agua'], 'Bovino|Leche': ['Sala de ordeño', 'Tanque de leche', 'Cubículos', 'Parideras', 'Terneras', 'Bebederos', 'Silos', 'Depósito de agua'], 'Bovino|Carne': ['Patio 1', 'Patio 2', 'Patio 3', 'Enfermería', 'Bebederos', 'Silos', 'Depósito de agua'], 'Ovino|Leche': ['Sala de ordeño', 'Tanque de leche', 'Aprisco', 'Paridera', 'Bebederos', 'Silos'], 'Ovino|Carne': ['Aprisco', 'Paridera', 'Cebadero de corderos', 'Bebederos', 'Silos'] }[k].concat('Otro sitio'); }
+sitiosDe(k) { const extra = { 'Bovino|Leche': ['Sala de ordeño', 'Tanque de leche', 'Bebederos'], 'Bovino|Carne': ['Bebederos'], 'Ovino|Leche': ['Sala de ordeño', 'Tanque de leche', 'Bebederos'], 'Ovino|Carne': ['Bebederos'] }[k] || []; return this.lugaresDe(k).concat(extra, ['Silos', 'Depósito de agua', 'Otro sitio']); }
 prodBase() { return { 'Limpieza': { p: 'Detergente', l: 'D-0311', f: 'albarán del 2 dic' }, 'Desinfección': { p: 'Desinfectante', l: 'L-2411', f: 'albarán del 2 dic' }, 'Desinsectación': { p: 'Insecticida', l: 'I-0925', f: 'etiqueta, 14 nov' }, 'Desratización': { p: 'Raticida en cebos', l: 'R-118', f: 'parte de la empresa, 30 nov' } }; }
 blank(esp, tipo) { return { acc: [], sit: [], accT: '', sitT: '', quien: 'Nosotros', edit: null, prods: (this.state && this.state.prods) || this.prodBase(), saved: false }; }
 setProd(a, f, v) { const p = Object.assign({}, this.state.prods); p[a] = Object.assign({}, p[a], { [f]: v }); this.setState({ prods: p }); }

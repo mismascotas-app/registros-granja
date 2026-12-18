@@ -1,5 +1,5 @@
 from common import *
-OUT = 'C:/Users/quiqu/AppData/Local/Temp/claude/s/425550053111/scratchpad/canvas/project/'
+OUT = __import__('os').environ.get('CANVAS', 'maqueta/')
 def w(name, s): open(OUT + name, 'w', encoding='utf-8').write(s)
 
 # ---------------- BAJAS ----------------
@@ -35,7 +35,7 @@ const ovM = { a: ['Muy delgada', 'Cojera grave', 'Mamitis grave', 'No se recuper
 const bvJ = ['Diarrea', 'Neumonía', 'Al nacer', 'Infección de ombligo', 'No se sabe', 'Otra'];
 const bvMJ = ['No se recupera', 'Fractura', 'Malformación', 'Otro'];
 const D = {
-'Porcino|Madres': { an: [['Cerda', 'a'], ['Lechón', 'j'], ['Verraco', 'a'], ['Reposición', 'a']], c: { a: ['Parto complicado', 'Prolapso', 'Torsión de estómago', 'Cojera', 'Infección de orina', 'Muerte de repente', 'No se sabe', 'Otra'], j: ['Aplastado', 'Débil al nacer', 'No mama', 'Diarrea', 'Malformación', 'No se sabe', 'Otra'] }, m: { a: ['No se recupera', 'Cojera grave', 'Prolapso', 'Muy delgada', 'Otro'], j: ['Débil, no sale adelante', 'Malformación', 'Hernia grande', 'Otro'] } },
+'Porcino|Madres': { an: [['Cerda', 'a'], ['Lechón', 'j'], ['Verraco', 'a'], ['Reposición', 'a']], c: { a: ['Parto complicado', 'Prolapso', 'Torsión de estómago', 'Cojera', 'Muerte de repente', 'No se sabe', 'Otra'], j: ['Aplastado', 'Débil al nacer', 'No mama', 'Diarrea', 'Malformación', 'No se sabe', 'Otra'] }, m: { a: ['No se recupera', 'Cojera grave', 'Prolapso', 'Muy delgada', 'Otro'], j: ['Débil, no sale adelante', 'Malformación', 'Hernia grande', 'Otro'] } },
 'Porcino|Destete': { an: [['Lechón', 'j']], c: { j: ['Diarrea', 'Respiratorio', 'Nervioso (meningitis)', 'Edema', 'Desmedrado', 'Mordedura', 'No se sabe', 'Otra'] }, m: { j: ['Desmedrado, no crece', 'Nervioso, no se levanta', 'Hernia grande', 'Cojera grave', 'Otro'] } },
 'Porcino|Cebo': { an: [['Cebo', 'j']], c: { j: ['Respiratorio', 'Úlcera de estómago', 'Torsión intestinal', 'Diarrea con sangre', 'Mordedura de cola', 'Hernia', 'Cojera', 'Muerte de repente', 'No se sabe', 'Otra'] }, m: { j: ['No se recupera', 'Cojera grave', 'Hernia grande', 'Mordedura grave', 'Muy delgado', 'Otro'] } },
 'Bovino|Leche': { an: [['Vaca', 'a'], ['Novilla', 'a'], ['Ternero', 'j'], ['Toro', 'a']], c: { a: ['Fiebre de la leche', 'Mamitis', 'Cetosis', 'Desplazamiento de cuajar', 'Parto complicado', 'Cojera', 'Neumonía', 'Muerte de repente', 'No se sabe', 'Otra'], j: bvJ }, m: { a: ['Vaca caída, no se levanta', 'Cojera grave', 'Fractura', 'Mamitis grave', 'No se recupera', 'Otro'], j: bvMJ } },
@@ -45,8 +45,9 @@ const D = {
 };
 return D[k];
 }
+enZona(esp, tipo, lugar) { const d = this.datos(esp, tipo), todos = d.an.map((x) => x[0]); const Z = { 'Porcino|Madres': { 'Cubrición': ['Cerda', 'Reposición'], 'Gestación': ['Cerda', 'Reposición'], 'Maternidad': ['Cerda', 'Lechón'] }, 'Bovino|Leche': { 'Vacas en ordeño': ['Vaca'], 'Secas': ['Vaca'], 'Recría': ['Novilla', 'Ternero'], 'Terneros lactantes': ['Ternero'] }, 'Bovino|Carne': { 'Patio': ['Ternero'] }, 'Ovino|Leche': { 'Ordeño': ['Oveja'], 'Paridera': ['Oveja'], 'Corderos': ['Cordero'] } }[esp + '|' + tipo] || {}; return Z[this.zonaDe(lugar)] || todos; }
 grupo(s) { const d = this.datos(s.esp, s.tipo); const f = d.an.filter((x) => x[0] === s.cat)[0]; const g = f ? f[1] : (d.c.a ? 'a' : 'j'); return { d, g }; }
-blank(esp, tipo) { const d = this.datos(esp, tipo); return { lugar: this.lugaresDe(esp + '|' + tipo)[0], n: 1, cat: d.an[0][0], catT: '', crotal: '', como: 'Muerto', causa: null, causaT: '', motivo: null, motivoT: '', aturde: 'Pistola de perno cautivo', aturdeT: '', remata: null, remataT: '', quien: 'Yo', saved: false }; }
+blank(esp, tipo) { const l0 = this.lugaresDe(esp + '|' + tipo)[0]; return { lugar: l0, n: 1, cat: this.enZona(esp, tipo, l0)[0], catT: '', crotal: '', como: 'Muerto', causa: null, causaT: '', motivo: null, motivoT: '', aturde: 'Pistola de perno cautivo', aturdeT: '', remata: null, remataT: '', quien: 'Yo', saved: false }; }
 renderVals() {
 const s = this.state;
 const { d, g } = this.grupo(s);
@@ -60,8 +61,8 @@ return Object.assign(this.perfilVals(), {
 saved: s.saved, editing: !s.saved, n: s.n, indiv, cuenta: !indiv, muerto: !sac, sacrificado: sac, necesitaRemate,
 summary: quien + ' · ' + s.lugar + ' · ' + (sac ? 'sacrificado por ' + this.val(s.motivo, s.motivoT).toLowerCase() + ' · ' + this.val(s.aturde, s.aturdeT).toLowerCase() + (necesitaRemate ? ' + ' + this.val(s.remata, s.remataT).toLowerCase() : '') + ' · lo hizo: ' + s.quien.toLowerCase() : 'muerto · ' + this.val(s.causa, s.causaT).toLowerCase()),
 aviso: s.esp === 'Bovino' ? 'Recuerda: la baja de un bovino se comunica también al registro oficial (en la app real, se prepararía sola).' : 'Queda en el libro de registro con fecha y quién lo apuntó.',
-lugares: this.one(this.lugaresDe(s.esp + '|' + s.tipo), 'lugar'),
-cats: this.one(d.an.map((x) => x[0]).concat('Otro'), 'cat', { causa: null, motivo: null }), catOtro: this.otro(s.cat), catTxt: this.txt('catT'),
+lugares: this.lugaresDe(s.esp + '|' + s.tipo).map((x) => ({ label: x, style: this.chip(s.lugar === x), pick: () => { const ok = this.enZona(s.esp, s.tipo, x); this.setState(ok.indexOf(s.cat) >= 0 || this.otro(s.cat) ? { lugar: x } : { lugar: x, cat: ok[0], causa: null, motivo: null }); } })),
+cats: this.one(this.enZona(s.esp, s.tipo, s.lugar).concat('Otro'), 'cat', { causa: null, motivo: null }), catOtro: this.otro(s.cat), catTxt: this.txt('catT'),
 crotalTxt: this.txt('crotal'),
 comos: this.one(['Muerto', 'Sacrificado'], 'como'),
 causas: this.one(d.c[g] || d.c.a || d.c.j, 'causa'), causaOtro: this.otro(s.causa), causaTxt: this.txt('causaT'),

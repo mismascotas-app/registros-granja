@@ -18,7 +18,7 @@ button,input{font-family:inherit;cursor:pointer}
 </helmet>
 <div style="width: 390px; min-height: 844px; box-sizing: border-box; background: #f4f1e8; font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; color: #1f2a24; display: flex; flex-direction: column">
 <div style="background: #1f2a24; color: #ffffff; padding: 28px 20px 22px; display: flex; flex-direction: column; gap: 6px">
-<div style="font-size: 15px">Solo la primera vez</div>
+<div style="font-size: 15px">Se hace una vez y se puede cambiar</div>
 <h1 style="margin: 0; font-size: 32px; line-height: 1.1; font-weight: 700">¿Qué granja es?</h1>
 </div>
 <div style="padding: 20px 16px 24px; display: flex; flex-direction: column; gap: 22px">
@@ -35,18 +35,25 @@ button,input{font-family:inherit;cursor:pointer}
 </div>
 </sc-if>
 <sc-if value="{{ listo }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 19px; font-weight: 700">¿Cuántas naves o salas tiene cada zona?</div>
+<div style="font-size: 15px; color: #3f4a44; line-height: 1.4">Así, al apuntar, se elige la nave exacta (por ejemplo, Cubrición 2). Pon 0 si no la tienes.</div>
+<sc-for list="{{ navesG }}" as="c" hint-placeholder-count="4"><div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #ffffff; border: 2px solid #d8d2bf; border-radius: 14px; padding: 8px 10px 8px 14px"><span style="font-size: 17px; font-weight: 700">{{ c.label }}</span><span style="display: flex; align-items: center; gap: 8px"><button onClick="{{ c.menos }}" aria-label="Una menos" style="width: 48px; height: 48px; border-radius: 12px; border: 2px solid #cfc8b2; background: #ffffff; color: #1f2a24; font-size: 26px; font-weight: 700">−</button><span style="min-width: 36px; text-align: center; font-size: 24px; font-weight: 700">{{ c.n }}</span><button onClick="{{ c.mas }}" aria-label="Una más" style="width: 48px; height: 48px; border-radius: 12px; border: 2px solid #cfc8b2; background: #ffffff; color: #1f2a24; font-size: 26px; font-weight: 700">+</button></span></div></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ listo }}" hint-placeholder-val="{{ false }}">
 <a href="Main.dc.html" style="min-height: 60px; border-radius: 16px; background: #176b3a; color: #ffffff; font-size: 20px; font-weight: 700; display: flex; align-items: center; justify-content: center">Empezar</a>
 </sc-if>
 <sc-if value="{{ noListo }}" hint-placeholder-val="{{ true }}">
 <div style="min-height: 60px; border-radius: 16px; background: #d8d2bf; color: #4a4a4a; font-size: 20px; font-weight: 700; display: flex; align-items: center; justify-content: center">Empezar</div>
 </sc-if>
-<div style="background: #fff4cc; border-radius: 14px; padding: 14px 16px; font-size: 16px; line-height: 1.4">Con esto, cada registro enseña solo lo que pasa en tu granja. Se puede cambiar después desde arriba de cada pantalla.</div>
+<div style="background: #fff4cc; border-radius: 14px; padding: 14px 16px; font-size: 16px; line-height: 1.4">Con esto, cada registro enseña solo lo que pasa en tu granja. Se puede cambiar después desde «cambiar», en el inicio.</div>
 </div>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-constructor(p) { super(p); this.ac = '#176b3a'; this.state = { g: null, gt: null }; }
+constructor(p) { super(p); this.ac = '#176b3a'; let pr = null; try { pr = JSON.parse(window.localStorage.getItem('granja-perfil') || 'null'); } catch (e) {} this.state = pr && pr.esp ? { g: pr.esp, gt: pr.tipo } : { g: null, gt: null }; }
 tiposDe() { return { Porcino: ['Madres', 'Destete', 'Cebo'], Bovino: ['Leche', 'Carne'], Ovino: ['Leche', 'Carne'] }; }
 loadProf() { const T = this.tiposDe(); try { const v = JSON.parse(window.localStorage.getItem('granja-perfil') || 'null'); if (v && T[v.esp] && T[v.esp].indexOf(v.tipo) >= 0) return v; } catch (e) {} return { esp: 'Porcino', tipo: 'Cebo' }; }
 initProf() { const pr = this.loadProf(); try { window.addEventListener('storage', (e) => { if (e.key === 'granja-perfil') { const v = this.loadProf(); this.setState(Object.assign({ esp: v.esp, tipo: v.tipo }, this.blank(v.esp, v.tipo))); } }); } catch (e) {} return Object.assign({ esp: pr.esp, tipo: pr.tipo, perfilAbierto: false }, this.blank(pr.esp, pr.tipo)); }
@@ -58,7 +65,10 @@ txt(key) { return { value: this.state[key], onChange: (e) => this.setState({ [ke
 otro(v) { return v === 'Otro' || v === 'Otra' || v === 'Otro sitio' || v === 'Otra cosa'; }
 filled(v, t) { return !!v && (!this.otro(v) || (t || '').trim() !== ''); }
 val(v, t) { return (this.otro(v) ? t : v) || ''; }
-lugaresDe(k) { return { 'Porcino|Madres': ['Cubrición', 'Gestación', 'Maternidad', 'Enfermería'], 'Porcino|Destete': ['Sala 1', 'Sala 2', 'Sala 3', 'Enfermería'], 'Porcino|Cebo': ['Nave 1', 'Nave 2', 'Nave 3', 'Nave 4', 'Enfermería'], 'Bovino|Leche': ['Vacas en ordeño', 'Secas', 'Recría', 'Terneras', 'Enfermería'], 'Bovino|Carne': ['Patio 1', 'Patio 2', 'Patio 3', 'Enfermería'], 'Ovino|Leche': ['Ordeño', 'Paridera', 'Corderos', 'Enfermería'], 'Ovino|Carne': ['Aprisco', 'Paridera', 'Cebadero de corderos', 'Enfermería'] }[k]; }
+zonasDe(k) { return { 'Porcino|Madres': [['Cubrición', 1], ['Gestación', 1], ['Maternidad', 1], ['Enfermería', 1]], 'Porcino|Destete': [['Sala', 3], ['Enfermería', 1]], 'Porcino|Cebo': [['Nave', 4], ['Enfermería', 1]], 'Bovino|Leche': [['Vacas en ordeño', 1], ['Secas', 1], ['Recría', 1], ['Terneros lactantes', 1], ['Enfermería', 1]], 'Bovino|Carne': [['Patio', 3], ['Enfermería', 1]], 'Ovino|Leche': [['Ordeño', 1], ['Paridera', 1], ['Corderos', 1], ['Enfermería', 1]], 'Ovino|Carne': [['Aprisco', 1], ['Paridera', 1], ['Cebadero de corderos', 1], ['Enfermería', 1]] }[k]; }
+navesDe(k) { let g = {}; try { g = JSON.parse(window.localStorage.getItem('granja-naves') || '{}') || {}; } catch (e) {} const m = g[k] || {}; return (this.zonasDe(k) || []).map((z) => [z[0], typeof m[z[0]] === 'number' ? m[z[0]] : z[1]]); }
+lugaresDe(k) { const out = []; this.navesDe(k).forEach((z) => { const gen = z[0] === 'Nave' || z[0] === 'Sala' || z[0] === 'Patio'; if (z[1] === 1 && !gen) out.push(z[0]); else for (let i = 1; i <= z[1]; i++) out.push(z[0] + ' ' + i); }); return out.length ? out : this.zonasDe(k).map((z) => z[0]); }
+zonaDe(lugar) { return String(lugar || '').replace(/ \d+$/, ''); }
 perfilVals() { const s = this.state, T = this.tiposDe(); return { perfil: s.esp + ' · ' + s.tipo, perfilAbierto: s.perfilAbierto, togglePerfil: () => this.setState({ perfilAbierto: !s.perfilAbierto }), especies: Object.keys(T).map((e) => ({ label: e, style: this.chip(s.esp === e), pick: () => this.setProf(e, T[e].indexOf(s.tipo) >= 0 ? s.tipo : T[e][0]) })), tipoPregunta: s.esp === 'Porcino' ? '¿Qué fase?' : '¿Carne o leche?', tiposPerfil: T[s.esp].map((t) => ({ label: t, style: this.chip(s.tipo === t), pick: () => this.setProf(s.esp, t) })) }; }
 btn(ok) { return 'min-height: 60px; border-radius: 16px; border: none; font-size: 20px; font-weight: 700; ' + (ok ? 'background: ' + this.ac + '; color: #ffffff' : 'background: #d8d2bf; color: #4a4a4a'); }
 blank() { return {}; }
@@ -68,6 +78,7 @@ const big = (sel) => 'min-height: 72px; border-radius: 16px; padding: 10px 18px;
 const sub = { Porcino: 'Madres, destete o cebo', Bovino: 'Carne o leche', Ovino: 'Carne o leche' };
 return {
 hayEsp: !!s.g, listo: !!s.g && !!s.gt, noListo: !(s.g && s.gt),
+navesG: (s.g && s.gt ? this.navesDe(s.g + '|' + s.gt) : []).map((z) => { const k = s.g + '|' + s.gt; const put = (v) => { let g = {}; try { g = JSON.parse(window.localStorage.getItem('granja-naves') || '{}') || {}; } catch (e) {} g[k] = Object.assign({}, g[k] || {}, { [z[0]]: Math.max(0, Math.min(30, v)) }); try { window.localStorage.setItem('granja-naves', JSON.stringify(g)); } catch (e) {} this.setState({ t: Date.now() }); }; return { label: z[0], n: z[1], menos: () => put(z[1] - 1), mas: () => put(z[1] + 1) }; }),
 tipoPregunta: s.g === 'Porcino' ? '¿Qué fase?' : '¿Carne o leche?',
 especiesG: Object.keys(T).map((e) => ({ label: e, sub: sub[e], style: big(s.g === e), pick: () => this.setState({ g: e, gt: null }) })),
 tiposG: (T[s.g] || T.Porcino).map((t) => ({ label: t, style: 'min-height: 56px; padding: 0 22px; border-radius: 28px; font-size: 19px; font-weight: 700; border: 2px solid ' + (s.gt === t ? '#176b3a; background: #176b3a; color: #ffffff' : '#cfc8b2; background: #ffffff; color: #1f2a24'), pick: () => { try { window.localStorage.setItem('granja-perfil', JSON.stringify({ esp: s.g, tipo: t })); } catch (e) {} this.setState({ gt: t }); } }))
