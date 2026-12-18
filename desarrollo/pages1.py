@@ -45,7 +45,7 @@ const D = {
 };
 return D[k];
 }
-enZona(esp, tipo, lugar) { const d = this.datos(esp, tipo), todos = d.an.map((x) => x[0]); const Z = { 'Porcino|Madres': { 'Cubrición': ['Cerda', 'Reposición'], 'Gestación': ['Cerda', 'Reposición'], 'Maternidad': ['Cerda', 'Lechón'] }, 'Bovino|Leche': { 'Vacas en ordeño': ['Vaca'], 'Secas': ['Vaca'], 'Recría': ['Novilla', 'Ternero'], 'Terneros lactantes': ['Ternero'] }, 'Bovino|Carne': { 'Patio': ['Ternero'] }, 'Ovino|Leche': { 'Ordeño': ['Oveja'], 'Paridera': ['Oveja'], 'Corderos': ['Cordero'] } }[esp + '|' + tipo] || {}; return Z[this.zonaDe(lugar)] || todos; }
+enZona(esp, tipo, lugar) { const d = this.datos(esp, tipo), todos = d.an.map((x) => x[0]); const Z = { 'Porcino|Madres': { 'Cubrición': ['Cerda', 'Reposición'], 'Gestación': ['Cerda', 'Reposición'], 'Maternidad': ['Cerda', 'Lechón'] }, 'Bovino|Leche': { 'Vacas en ordeño': ['Vaca'], 'Secas': ['Vaca'], 'Recría': ['Novilla', 'Ternero'], 'Terneros lactantes': ['Ternero'] }, 'Bovino|Carne': { 'Patio': ['Ternero'] }, 'Ovino|Leche': { 'Ordeño': ['Oveja'], 'Paridera': ['Oveja'], 'Corderos': ['Cordero'], 'Recría': ['Borrega'] } }[esp + '|' + tipo] || {}; return Z[this.zonaDe(lugar)] || todos; }
 grupo(s) { const d = this.datos(s.esp, s.tipo); const f = d.an.filter((x) => x[0] === s.cat)[0]; const g = f ? f[1] : (d.c.a ? 'a' : 'j'); return { d, g }; }
 blank(esp, tipo) { const l0 = this.lugaresDe(esp + '|' + tipo)[0]; return { lugar: l0, n: 1, cat: this.enZona(esp, tipo, l0)[0], catT: '', crotal: '', como: 'Muerto', causa: null, causaT: '', motivo: null, motivoT: '', aturde: 'Pistola de perno cautivo', aturdeT: '', remata: null, remataT: '', quien: 'Yo', saved: false }; }
 renderVals() {
